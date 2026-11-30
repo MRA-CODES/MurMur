@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murmur: voice-first notes</title><style>
+:root{--bg:#070d1f;--card:#0d1936cc;--blue:#4FA4F4;--p:#8A2BE2;--line:#ffffff1a;--r:18px}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 15% -10%,#1a3372 0,transparent 60%),radial-gradient(700px 400px at 100% 0,#3b1670 0,transparent 55%),var(--bg);color:#fff;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+body.live::after{content:'';position:fixed;inset:0;pointer-events:none;border:2px solid var(--blue);animation:br 3s ease-in-out infinite;z-index:5}
+@keyframes br{0%,100%{box-shadow:inset 0 0 20px #4FA4F455}50%{box-shadow:inset 0 0 90px #4FA4F4aa,inset 0 0 170px #8A2BE244}}
+.top{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;backdrop-filter:blur(14px);background:#070d1fb0;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px}.logo b{background:linear-gradient(90deg,var(--blue),var(--p));-webkit-background-clip:text;color:transparent}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffffff44;margin-right:8px}.dot.on{background:#3ddc97;box-shadow:0 0 10px #3ddc97}
+.wrap{max-width:1180px;margin:0 auto;padding:24px;display:grid;grid-template-columns:330px 1fr;gap:22px}@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(10px)}aside .card{margin-bottom:16px}
+h2,h3{margin:0 0 8px;letter-spacing:-.3px}.mut,small{color:#fff9}
+button{font:inherit;color:#fff;background:#ffffff0f;border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;transition:.15s}button:hover{background:#ffffff1f;border-color:var(--blue)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pri{background:linear-gradient(135deg,var(--blue),var(--p));border:0;font-weight:600}
+#mic{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 10px;border-radius:var(--r);background:linear-gradient(135deg,#4FA4F433,#8A2BE233)}
+#mic.on{background:linear-gradient(135deg,var(--blue),var(--p));animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 40px #8A2BE2aa}}
+#mic svg{width:34px;height:34px}#scr{width:100%;margin-top:10px}#scr.ok{border-color:#3ddc97;color:#3ddc97}
+input[type=text],input[type=password],textarea{width:100%;background:#0006;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#fff;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row input{flex:1;min-width:150px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}#tabs button{border-radius:999px}#tabs button.on{background:linear-gradient(135deg,var(--blue),var(--p));border:0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.n{background:#ffffff0a;border:1px solid var(--line);border-radius:14px;padding:14px;transition:.15s}.n:hover{transform:translateY(-2px);border-color:var(--blue)}.n.snap{border-color:#8A2BE288}
+.n time{font-size:12px;color:var(--blue)}.n img{display:block;width:100%;border-radius:10px;margin:8px 0;cursor:zoom-in;border:1px solid #8A2BE2aa}.n p{margin:8px 0}.acts{display:flex;gap:6px}.acts button{padding:4px 10px;font-size:13px}
+.empty{text-align:center;padding:50px 0}svg{width:100%;height:auto;background:#0005;border-radius:12px;margin-top:8px}svg text{fill:#fff;font:12px Inter,sans-serif}
+.cmdlist div{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}code{background:#4FA4F41f;color:#9fd0ff;padding:3px 8px;border-radius:8px;font-size:13px;width:fit-content}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:#0d1936;border:1px solid var(--blue);padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:9;max-width:90vw}#toast.show{opacity:1;transform:translate(-50%,0)}
+#lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:9;cursor:zoom-out}#lb.show{display:grid}#lb img{max-width:92vw;max-height:90vh;border-radius:12px}
+#vid{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#tour{position:fixed;inset:0;background:#000a;display:none;z-index:20;align-items:flex-end;justify-content:center;padding:20px}#tour.show{display:flex}
+.tcard{width:min(560px,100%);background:#0d1936;border:1px solid var(--blue);border-radius:var(--r);padding:20px 22px;box-shadow:0 0 50px #4FA4F455}.tcard h3{font-size:20px}.tcard p{margin:6px 0 10px}
+.mini div{padding:6px 0}.mini code{font-size:12px}.glow{box-shadow:0 0 0 3px var(--blue),0 0 22px var(--blue)!important}
+</style></head><body>
+<div class="top"><div class="logo"><b>Murmur</b> <small>voice-first notes</small></div><div><button id="help" style="padding:4px 12px;margin-right:12px">Tutorial</button><span class="dot" id="dot"></span><span class="mut" id="heard">Idle</span></div></div>
+<div class="wrap"><aside>
+<div class="card"><button id="mic" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg><b id="micl">Start listening</b></button>
+<button id="scr">Share screen or tab</button><p class="mut" style="font-size:13px;margin:10px 0 0">Pick the YouTube tab (or Entire Screen) so “snap” can see it. Keep this tab open.</p></div>
+<div class="card"><h3>Quick add</h3><input type="text" id="txt" placeholder="Type a note or “snap label …”"><p class="mut" style="font-size:13px;margin:8px 0 0">Try: <code>note idea for essay</code> · <code>snap label formula</code></p></div>
+</aside><main class="card"><div id="tabs"><button data-t="notes" class="on">Notes</button><button data-t="sum">Short notes</button><button data-t="map">Mind map</button><button data-t="chart">Graph</button><button data-t="cmds">Commands</button><button data-t="set">AI</button></div>
+<div class="row"><input type="text" id="q" placeholder="Search notes"><button id="exp">Export .md</button></div><div id="view"></div></main></div>
+<video id="vid" muted playsinline></video><div id="lb"><img alt=""></div><div id="tour"><div class="tcard" role="dialog" aria-modal="true"><small id="tstep" class="mut"></small><h3 id="tt"></h3><div id="tb"></div><div class="row"><button id="tskip">Skip tutorial</button><span style="flex:1"></span><button id="tprev">Back</button><button id="tnext" class="pri">Next</button></div></div></div><div id="toast"></div><script src="app.js"></script></body></html>
