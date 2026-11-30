@@ -23,3 +23,7 @@ AI (optional): add any LLM API key (OpenAI-compatible endpoint) under *AI*. It i
 ## Commands
 note / note down / save note / remember <text> | snap / screenshot / capture / capture formula | snap label <name> / snap and label <name> | label last image <name> | edit last note <text> | append to last note <text> | delete last note | show notes / summary / mind map / graph / commands.
 Screenshots: share the YouTube tab (or Entire Screen). DRM video (Netflix etc.) may capture black.
+
+## Run with Docker (one command)
+    docker compose up --build
+Then open http://localhost:3000 in Chrome or Edge. Stop with Ctrl+C, then `docker compose down`.
